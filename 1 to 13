@@ -1,0 +1,741 @@
+Group A: Assignment No. 1 
+Assignment Title: Write a Python program to plot a few activation 
+functions that are being used in neural networks. 
+Code: 
+import numpy as np 
+import matplotlib.pyplot as plt 
+def sigmoid(x): 
+return 1 / (1 + np.exp(-x)) 
+def relu(x): 
+return np.maximum(0, x) 
+def tanh(x): 
+return np.tanh(x) 
+def softmax(x): 
+return np.exp(x) / np.sum(np.exp(x)) 
+# Create x values 
+x = np.linspace(-10, 10, 100) 
+# Create plots for each activation function 
+fig, axs = plt.subplots(2, 2, figsize=(8, 8)) 
+axs[0, 0].plot(x, sigmoid(x)) 
+axs[0, 0].set_title('Sigmoid') 
+axs[0, 1].plot(x, relu(x)) 
+axs[0, 1].set_title('ReLU') 
+axs[1, 0].plot(x, tanh(x)) 
+axs[1, 0].set_title('Tanh') 
+axs[1, 1].plot(x, softmax(x)) 
+axs[1, 1].set_title('Softmax') 
+# Add common axis labels and titles 
+fig.suptitle('Common Activation Functions') 
+for ax in axs.flat: 
+ax.set(xlabel='x', ylabel='y') 
+# Adjust spacing between subplots 
+plt.subplots_adjust(left=0.1, bottom=0.1, right=0.9, 
+top=0.9, wspace=0.4, hspace=0.4) 
+# Show the plot 
+plt.show()
+Output: 
+
+Group A: Assignment No. 2 
+Assignment Title: Generate ANDNOT function using 
+McCulloch-Pitts neural net by a python program. 
+Code: 
+# importing libraries 
+import numpy as np 
+# function of checking threshold value 
+def linear_threshold_gate(dot, T): 
+'''Returns the binary threshold output''' 
+if dot >= T: 
+return 1 
+else: 
+return 0 
+# matrix of inputs 
+input_table = np.array([ 
+[0, 0],  # both no 
+[0, 1],  # one no, one yes 
+[1, 0],  # one yes, one no 
+[1, 1]   # both yes 
+]) 
+print(f'Input table:\n{input_table}') 
+weights = np.array([1, -1]) 
+dot_products = input_table @ weights 
+T = 1 
+for i in range(0, 4): 
+activation = linear_threshold_gate(dot_products[i], T) 
+print(f'Activation: {activation}') 
+Output: 
+input table: 
+[[0 0] 
+[0 1] 
+[1 0 
+[1 1]] Activation: 0 Activation: 0 Activation: 1 Activation: 0 
+
+Group A: Assignment No.3 
+Assignment Title: Write a Python Program using Perceptron Neural 
+Network to recognise even and odd numbers. Given numbers are in 
+ASCII form 0 to 9 
+Code: 
+import numpy as np 
+# Define the perceptron class 
+class Perceptron: 
+def __init__(self, input_size, lr=0.1): 
+self.W = np.zeros(input_size + 1) 
+self.lr = lr 
+def activation_fn(self, x): 
+return 1 if x >= 0 else 0 
+def predict(self, x): 
+x = np.insert(x, 0, 1)   # add bias input 
+z = self.W.T.dot(x) 
+a = self.activation_fn(z) 
+return a 
+def train(self, X, Y, epochs): 
+for _ in range(epochs): 
+for i in range(Y.shape[0]): 
+x = X[i] 
+y = self.predict(x) 
+e = Y[i] - y 
+self.W = self.W + self.lr * e * np.insert(x, 0, 1) 
+# Define the input data and labels 
+X = np.array([ 
+[0,0,0,0,0,0,1,0,0,0],  # 0 
+[0,0,0,0,0,0,0,1,0,0],  # 1 
+[0,0,0,0,0,0,0,0,1,0],  # 2 
+[0,0,0,0,0,0,0,0,0,1],  # 3 
+[0,0,0,0,0,0,1,1,0,0],  # 4 
+[0,0,0,0,0,0,1,0,1,0],  # 5 
+[0,0,0,0,0,0,1,1,1,0],  # 6 
+[0,0,0,0,0,0,1,1,1,1],  # 7 
+[0,0,0,0,0,0,1,0,1,1],  # 8 
+[0,0,0,0,0,0,0,1,1,1]   # 9 
+]) 
+# 0 = even, 1 = odd 
+Y = np.array([0, 1, 0, 1, 0, 1, 0, 1, 0, 1]) 
+# Create the perceptron and train it 
+perceptron = Perceptron(input_size=10) 
+perceptron.train(X, Y, epochs=100) 
+# Test the perceptron 
+test_X = np.array([ 
+[0,0,0,0,0,0,1,0,0,0],  # 0 
+[0,0,0,0,0,0,0,1,0,0],  # 1 
+[0,0,0,0,0,0,0,0,1,0],  # 2 
+[0,0,0,0,0,0,0,0,0,1],  # 3 
+[0,0,0,0,0,0,1,1,0,0],  # 4 
+[0,0,0,0,0,0,1,0,1,0],  # 5 
+[0,0,0,0,0,0,1,1,1,0],  # 6 
+[0,0,0,0,0,0,1,1,1,1],  # 7 
+[0,0,0,0,0,0,1,0,1,1],  # 8 
+[0,0,0,0,0,0,0,1,1,1]   # 9 
+]) 
+for i in range(test_X.shape[0]): 
+x = test_X[i] 
+y = perceptron.predict(x) 
+print(f'{x} is {"even" if y == 0 else "odd"}') 
+Output: 
+[0 0 0 0 0 0 1 0 0 0] is even 
+[0 0 0 0 0 0 0 1 0 0] is odd 
+[0 0 0 0 0 0 0 0 1 0] is even 
+[0 0 0 0 0 0 0 0 0 1] is odd 
+[0 0 0 0 0 0 1 1 0 0] is even 
+[0 0 0 0 0 0 1 0 1 0] is even 
+[0 0 0 0 0 0 1 1 1 0] is even 
+[0 0 0 0 0 0 1 1 1 1] is even 
+[0 0 0 0 0 0 1 0 1 1] is even 
+[0 0 0 0 0 0 0 1 1 1] is odd 
+
+Group A: Assignment No. 4 
+Assignment Title: With a suitable example demonstrate the perceptron 
+learning law with its decision regions using python. Give the output 
+in graphical form. 
+Code: 
+import numpy as np 
+import matplotlib.pyplot as plt 
+# Small sample dataset (similar to Iris) 
+X = np.array([ 
+[5.1, 1.4], 
+[4.9, 1.4], 
+[5.0, 1.5], 
+[7.0, 4.7], 
+[6.4, 4.5], 
+[6.9, 4.9] 
+]) 
+# Class labels 
+y = np.array([0, 0, 0, 1, 1, 1]) 
+# Initialize weights and bias 
+w = np.zeros(2) 
+b = 0 
+lr = 0.1 
+epochs = 50 
+def perceptron(x, w, b): 
+z = np.dot(x, w) + b 
+return np.where(z >= 0, 1, 0) 
+# Training 
+for epoch in range(epochs): 
+for i in range(len(X)): 
+output = perceptron(X[i], w, b) 
+error = y[i] - output 
+w += lr * error * X[i] 
+b += lr * error 
+# Decision boundary 
+x_min, x_max = X[:, 0].min() - 0.5, X[:, 0].max() + 0.5 
+y_min, y_max = X[:, 1].min() - 0.5, X[:, 1].max() + 0.5 
+xx, yy = np.meshgrid( 
+np.arange(x_min, x_max, 0.02), 
+np.arange(y_min, y_max, 0.02) 
+) 
+Z = perceptron(np.c_[xx.ravel(), yy.ravel()], w, b) 
+Z = Z.reshape(xx.shape) 
+plt.contourf(xx, yy, Z, cmap=plt.cm.Paired) 
+plt.scatter(X[:, 0], X[:, 1], c=y, cmap=plt.cm.Paired) 
+plt.xlabel("Sepal length") 
+plt.ylabel("Petal length") 
+plt.title("Perceptron decision regions") 
+plt.show() 
+Output: 
+
+Group A: Assignment No. 5 
+Assignment Title: Write a python Program for Bidirectional 
+Associative Memory with two pairs of vectors. 
+Code: 
+import numpy as np 
+# Define two pairs of vectors 
+x1 = np.array([1, 1, 1, -1]) 
+y1 = np.array([1, -1]) 
+x2 = np.array([-1, -1, 1, 1]) 
+y2 = np.array([-1, 1]) 
+# Compute weight matrix W 
+W = np.outer(y1, x1) + np.outer(y2, x2) 
+# Define BAM function 
+def bam(x): 
+y = np.dot(W, x) 
+y = np.where(y >= 0, 1, -1) 
+return y 
+# Test BAM with input 
+x_test = np.array([1, -1, -1, -1]) 
+y_test = bam(x_test) 
+# Print output 
+print("Input x:", x_test) 
+print("Output y:", y_test) 
+Output: 
+Input x: [ 1 -1 -1 -1] 
+Output y: [ 1 -1] 
+
+Group A: Assignment No.6 
+Assignment Title: Write a python program to recognize the number 0, 
+1, 2, 39. A 5 * 3 matrix forms the numbers. For any valid point it 
+is taken as 1 and invalid point it is taken as 0. The net has to be 
+trained to recognize all the numbers and when the test data is given, 
+the network has to recognize the particular numbers 
+Code: 
+import numpy as np 
+class NeuralNetwork: 
+def __init__(self, input_size, hidden_size, output_size): 
+# Initialize weights and biases 
+self.W1 = np.random.randn(input_size, hidden_size) 
+self.b1 = np.zeros((1, hidden_size)) 
+self.W2 = np.random.randn(hidden_size, output_size) 
+self.b2 = np.zeros((1, output_size)) 
+def sigmoid(self, x): 
+return 1 / (1 + np.exp(-x)) 
+def sigmoid_derivative(self, x): 
+return x * (1 - x) 
+def forward_propagation(self, X): 
+self.z1 = np.dot(X, self.W1) + self.b1 
+self.a1 = self.sigmoid(self.z1) 
+self.z2 = np.dot(self.a1, self.W2) + self.b2 
+self.y_hat = self.sigmoid(self.z2) 
+return self.y_hat 
+def backward_propagation(self, X, y, y_hat, learning_rate): 
+error = y - y_hat 
+delta2 = error * self.sigmoid_derivative(y_hat) 
+a1_error = delta2.dot(self.W2.T) 
+delta1 = a1_error * self.sigmoid_derivative(self.a1) 
+# Update weights and biases 
+self.W2 += learning_rate * self.a1.T.dot(delta2) 
+self.b2 += learning_rate * np.sum(delta2, axis=0, keepdims=True) 
+self.W1 += learning_rate * X.T.dot(delta1) 
+self.b1 += learning_rate * np.sum(delta1, axis=0, keepdims=True) 
+return error 
+def train(self, X, y, epochs, learning_rate): 
+for i in range(epochs): 
+y_hat = self.forward_propagation(X) 
+error = self.backward_propagation(X, y, y_hat, learning_rate) 
+if i % 1000 == 0: 
+print("Error at epoch", i, ":", np.mean(np.abs(error))) 
+def predict(self, X): 
+return self.forward_propagation(X) 
+# Input dataset (XOR) 
+X = np.array([[0, 0], 
+[0, 1], 
+[1, 0], 
+[1, 1]]) 
+# Output dataset 
+y = np.array([[0], 
+[1], 
+[1], 
+[0]]) 
+# Create neural network 
+nn = NeuralNetwork(2, 4, 1) 
+# Train 
+nn.train(X, y, epochs=10000, learning_rate=0.1) 
+# Predictions 
+predictions = nn.predict(X) 
+print("\nPredictions:") 
+print(predictions) 
+Output: 
+[[5.55111512e-16] 
+[6.66666667e-01] 
+[6.66666667e-01] 
+[6.66666667e-01]] 
+
+Group B: Assignment No. 7 
+Assignment Title: Write a python program to show Back 
+Propagation Network for XOR function with Binary Input and 
+Output 
+Code: 
+import numpy as np 
+ 
+class XORNetwork: 
+    def __init__(self): 
+        # Initialize weights and biases randomly 
+        self.W1 = np.random.randn(2, 2) 
+        self.b1 = np.random.randn(2) 
+ 
+        self.W2 = np.random.randn(2, 1) 
+        self.b2 = np.random.randn(1) 
+ 
+        self.lr = 0.1 
+ 
+    def sigmoid(self, x): 
+        return 1 / (1 + np.exp(-x)) 
+ 
+    def sigmoid_derivative(self, x): 
+        return x * (1 - x) 
+ 
+    def forward(self, X): 
+        # Forward pass 
+        self.z1 = np.dot(X, self.W1) + self.b1 
+        self.a1 = self.sigmoid(self.z1) 
+ 
+        self.z2 = np.dot(self.a1, self.W2) + self.b2 
+        self.a2 = self.sigmoid(self.z2) 
+ 
+        return self.a2 
+ 
+    def backward(self, X, y, output): 
+        # Backward pass 
+        output_error = y - output 
+        output_delta = output_error * self.sigmoid_derivative(output) 
+ 
+        z1_error = output_delta.dot(self.W2.T) 
+        z1_delta = z1_error * self.sigmoid_derivative(self.a1) 
+ 
+        self.W2 += self.lr * self.a1.T.dot(output_delta) 
+        self.b2 += self.lr * np.sum(output_delta, axis=0) 
+ 
+        self.W1 += self.lr * X.T.dot(z1_delta) 
+        self.b1 += self.lr * np.sum(z1_delta, axis=0) 
+ 
+    def train(self, X, y, epochs): 
+        for i in range(epochs): 
+            output = self.forward(X) 
+            self.backward(X, y, output) 
+if i % 1000 == 0: 
+error = np.mean(np.abs(y - output)) 
+print("Epoch", i, "Error:", error) 
+def predict(self, X): 
+return self.forward(X) 
+# Create XOR network 
+xor_nn = XORNetwork() 
+# XOR dataset 
+X = np.array([ 
+[0, 0], 
+[0, 1], 
+[1, 0], 
+[1, 1] 
+]) 
+y = np.array([ 
+[0], 
+[1], 
+[1], 
+[0] 
+]) 
+# Train the network 
+xor_nn.train(X, y, epochs=10000) 
+# Predictions 
+predictions = xor_nn.predict(X) 
+print("\nRaw predictions:") 
+print(predictions) 
+print("\nRounded predictions:") 
+print(np.round(predictions)) 
+Output: 
+[[0.01063456] 
+[0.98893162] 
+[0.98893279] 
+[0.01358006]] 
+
+Group B: Assignment No. 8 
+ 
+Assignment Title: Write a python program to illustrate ART 
+neural network 
+Code: 
+ 
+import numpy as np 
+ 
+class ART1: 
+    def __init__(self, n_features, vigilance=0.7): 
+        self.n_features = n_features 
+        self.vigilance = vigilance 
+        self.weights = [] 
+ 
+    def _choice_function(self, x, w): 
+        return np.dot(x, w) / (0.5 + np.sum(w)) 
+ 
+    def _match_function(self, x, w): 
+        return np.dot(x, w) / np.sum(x) 
+ 
+    def train(self, X): 
+        for i, x in enumerate(X): 
+            if len(self.weights) == 0: 
+                self.weights.append(x.copy()) 
+                print(f"Pattern {i} assigned to new cluster 0") 
+                continue 
+ 
+            T = [self._choice_function(x, w) for w in self.weights] 
+ 
+            while True: 
+                j = np.argmax(T) 
+                match = self._match_function(x, self.weights[j]) 
+ 
+                if match >= self.vigilance: 
+                    self.weights[j] = np.minimum(x, self.weights[j]) 
+                    print(f"Pattern {i} assigned to cluster {j}") 
+                    break 
+                else: 
+                    T[j] = -1 
+ 
+                    if max(T) == -1: 
+                        self.weights.append(x.copy()) 
+                        print(f"Pattern {i} assigned to new cluster 
+{len(self.weights)-1}") 
+                        break 
+ 
+    def predict(self, X): 
+        labels = [] 
+ 
+        for x in X: 
+            T = [self._choice_function(x, w) for w in self.weights] 
+            j = np.argmax(T) 
+            labels.append(j) 
+ 
+        return labels 
+ 
+# Sample binary patterns 
+X = np.array([ 
+[1, 1, 0, 0], 
+[1, 1, 0, 1], 
+[0, 0, 1, 1], 
+[0, 0, 1, 0], 
+[1, 0, 0, 0] 
+]) 
+# Train ART1 network 
+art = ART1(n_features=4, vigilance=0.6) 
+art.train(X) 
+# Prediction 
+labels = art.predict(X) 
+print("\nFinal cluster assignments:") 
+for i, label in enumerate(labels): 
+print(f"Pattern {i}: Cluster {label}") 
+Output: 
+Pattern 0 assigned to new cluster 0 
+Pattern 1 assigned to cluster 0 
+Pattern 2 assigned to new cluster 1 
+Pattern 3 assigned to cluster 1 
+Pattern 4 assigned to cluster 0 
+Final cluster assignments: 
+Pattern 0: Cluster 0 
+Pattern 1: Cluster 0 
+Pattern 2: Cluster 1 
+Pattern 3: Cluster 1 
+Pattern 4: Cluster 0 
+
+Group B: Assignment No. 9 
+Assignment Title: Write a python program in python program 
+for creating a Back Propagation Feed-forward neural network 
+Code: 
+import numpy as np 
+# Define sigmoid activation function 
+def sigmoid(x): 
+return 1 / (1 + np.exp(-x)) 
+# Define derivative of sigmoid function 
+def sigmoid_derivative(x): 
+return x * (1 - x) 
+# Define input dataset 
+X = np.array([[0, 0], [0, 1], [1, 0], [1, 1]]) 
+# Define output dataset 
+y = np.array([[0], [1], [1], [0]]) 
+# Define hyperparameters 
+learning_rate = 0.1 
+num_epochs = 100000 
+# Initialize weights randomly with mean 0 
+hidden_weights = 2 * np.random.random((2, 2)) - 1 
+output_weights = 2 * np.random.random((2, 1)) - 1 
+# Train the neural network 
+for i in range(num_epochs): 
+# Forward propagation 
+hidden_layer = sigmoid(np.dot(X, hidden_weights)) 
+output_layer = sigmoid(np.dot(hidden_layer, output_weights)) 
+# Backpropagation 
+output_error = y - output_layer 
+output_delta = output_error * sigmoid_derivative(output_layer) 
+hidden_error = output_delta.dot(output_weights.T) 
+hidden_delta = hidden_error * sigmoid_derivative(hidden_layer) 
+output_weights += hidden_layer.T.dot(output_delta) * learning_rate 
+hidden_weights += X.T.dot(hidden_delta) * learning_rate 
+# Display input and output 
+print("Input:") 
+print(X) 
+print("Output:") 
+print(output_layer) 
+Output: 
+Input: 
+[[0 0] 
+[0 1] 
+[1 0] 
+[1 1]] 
+Output: 
+[[0.61385986] 
+[0.63944088] 
+[0.8569871 ] 
+[0.11295854]] 
+
+Group B: Assignment No. 10 
+Assignment Title : Write a python program to design a Hopfield 
+Network which stores 4 vectors 
+Code: 
+import numpy as np 
+class HopfieldNetwork: 
+def __init__(self, n_neurons): 
+self.n_neurons = n_neurons 
+self.weights = np.zeros((n_neurons, n_neurons)) 
+def train(self, patterns): 
+for pattern in patterns: 
+self.weights += np.outer(pattern, pattern) 
+np.fill_diagonal(self.weights, 0) 
+def predict(self, pattern): 
+energy = -0.5 * np.dot(np.dot(pattern, self.weights), pattern) 
+return np.sign(np.dot(pattern, self.weights) + energy) 
+if __name__ == '__main__': 
+patterns = np.array([ 
+[1, 1, -1, -1], 
+[-1, -1, 1, 1], 
+[1, -1, 1, -1], 
+[-1, 1, -1, 1] 
+]) 
+n_neurons = patterns.shape[1] 
+network = HopfieldNetwork(n_neurons) 
+network.train(patterns) 
+for pattern in patterns: 
+prediction = network.predict(pattern) 
+print('Input pattern:', pattern) 
+print('Predicted pattern:', prediction) 
+Output:    
+Input pattern: [ 1 1 -1 -1] 
+Predicted pattern: [-1. -1. -1. -1.] 
+Input pattern: [-1 -1 1 1]   
+Predicted pattern: [-1. -1. -1. -1.] 
+Input pattern: [ 1 -1 1 -1]   
+Predicted pattern: [-1. -1. -1. -1.] 
+Input pattern: [-1 1 -1 1]   
+Predicted pattern: [-1. -1. -1. -1.] 
+
+Group C: Assignment No. 11 
+Assignment Title: How to Train a Neural Network with 
+TensorFlow/Pytorch and evaluation of logistic regression 
+using tensorflow 
+Code: 
+import tensorflow as tf 
+import numpy as np 
+from sklearn.model_selection import train_test_split 
+from sklearn.preprocessing import StandardScaler 
+from sklearn.datasets import load_breast_cancer 
+df = load_breast_cancer() 
+X_train, X_test, y_train, y_test = train_test_split( 
+df.data, 
+df.target, 
+test_size=0.20, 
+random_state=42 
+) 
+sc = StandardScaler() 
+X_train = sc.fit_transform(X_train) 
+X_test = sc.transform(X_test) 
+model = tf.keras.models.Sequential([ 
+tf.keras.layers.Dense( 
+1, 
+activation='sigmoid', 
+input_shape=(X_train.shape[1],) 
+) 
+]) 
+model.compile( 
+optimizer='adam', 
+loss='binary_crossentropy', 
+metrics=['accuracy'] 
+) 
+model.fit(X_train, y_train, epochs=5) 
+y_pred = model.predict(X_test) 
+test_loss, test_accuracy = model.evaluate(X_test, y_test) 
+print("accuracy is", test_accuracy) 
+Output: 
+Epoch 1/5 
+15/15 [==============================] - accuracy: 0.7385 
+Epoch 2/5     
+15/15 [==============================] - accuracy: 0.7802 
+Epoch 3/5     
+15/15 [==============================] - accuracy: 0.8286 
+Epoch 4/5     
+15/15 [==============================] - accuracy: 0.8462 
+Epoch 5/5     
+15/15 [==============================] - accuracy: 0.8593 
+4/4 [==============================] - 
+4/4 [==============================] - - accuracy: 0.9298   
+accuracy is 0.9298245906829834   - 1s 2ms/step - loss: 0.5449 - 0s 2ms/step - loss: 0.4896 - 0s 2ms/step - loss: 0.4439 - 0s 2ms/step - loss: 0.4074 - 0s 3ms/step - loss: 0.3776 
+0s 5ms/step 
+0s 4ms/step - loss: 0.3090 
+
+Group C: Assignment No. 12 
+Assignment Title:TensorFlow/Pytorch implementation of CNN 
+Code: 
+import tensorflow as tf 
+from tensorflow.keras.datasets import mnist 
+from tensorflow.keras.models import Sequential 
+from tensorflow.keras.layers import Conv2D, MaxPooling2D, Flatten, Dense 
+from tensorflow.keras.utils import to_categorical 
+(X_train, y_train), (X_test, y_test) = mnist.load_data() 
+X_train = X_train.reshape(-1, 28, 28, 1) / 255.0 
+X_test = X_test.reshape(-1, 28, 28, 1) / 255.0 
+y_train = to_categorical(y_train) 
+y_test = to_categorical(y_test) 
+model = Sequential([ 
+Conv2D(32, (3, 3), activation='relu', input_shape=(28, 28, 1)), 
+MaxPooling2D((2, 2)), 
+Conv2D(64, (3, 3), activation='relu'), 
+MaxPooling2D((2, 2)), 
+Conv2D(64, (3, 3), activation='relu'), 
+Flatten(), 
+Dense(64, activation='relu'), 
+Dense(10, activation='softmax') 
+]) 
+model.compile( 
+optimizer='adam', 
+loss='categorical_crossentropy', 
+metrics=['accuracy'] 
+) 
+model.fit(X_train, y_train, batch_size=64, epochs=10, verbose=1) 
+loss, accuracy = model.evaluate(X_test, y_test) 
+print(f"Test Loss: {loss}") 
+print(f"Test Accuracy: {accuracy}") 
+Output: 
+Downloading data from 
+https://storage.googleapis.com/tensorflow/tf 
+keras-datasets/mnist.npz 
+11490434/11490434 [==============================] - 0s 
+0us/step Epoch 1/10 
+938/938 [==============================] - 59s 60ms/step - 
+loss: 0.1783 - accuracy: 0.9448 
+Epoch 2/10 
+938/938 [==============================] - 56s 60ms/step - 
+loss: 0.0541 - accuracy: 0.9835 
+Epoch 3/10 
+938/938 [==============================] - 55s 59ms/step - 
+loss: 0.0378 - accuracy: 0.9878 
+Epoch 4/10 
+938/938 [==============================] - 58s 61ms/step - 
+loss: 0.0295 - accuracy: 0.9908 
+Epoch 5/10 
+938/938 [==============================] - 55s 59ms/step - 
+loss: 0.0234 - accuracy: 0.9926 
+Epoch 6/10 
+938/938 [==============================] - 55s 59ms/step - 
+loss: 0.0202 - accuracy: 0.9936 
+Epoch 7/10 
+938/938 [==============================] - 55s 59ms/step - 
+loss: 0.0153 - accuracy: 0.9950 
+Epoch 8/10 
+938/938 [==============================] - 55s 58ms/step - 
+loss: 0.0139 - accuracy: 0.9957 
+Epoch 9/10 
+938/938 [==============================] - 56s 59ms/step - 
+loss: 0.0117 - accuracy: 0.9961 
+Epoch 10/10 
+938/938 [==============================] - 54s 58ms/step - 
+loss:  0.0091 - accuracy: 0.9971 
+313/313 [==============================] - 3s 9ms/step - loss: 
+0.0285  - accuracy: 0.9921 
+Test Loss: 0.028454650193452835 
+Test Accuracy: 0.9921000003814697 
+
+Group C: Assignment No. 13 
+Assignment Title: MNIST Handwritten Character Detection using 
+PyTorch, Keras and Tensorflow 
+Code: 
+import tensorflow as tf 
+from tensorflow.keras.datasets import mnist 
+from tensorflow.keras.models import Sequential 
+from tensorflow.keras.layers import Dense, Flatten 
+from tensorflow.keras.optimizers import Adam 
+# Load and preprocess the MNIST dataset 
+(X_train, y_train), (X_test, y_test) = mnist.load_data() 
+X_train = X_train / 255.0 
+X_test = X_test / 255.0 
+# Define the model architecture 
+model = Sequential([ 
+Flatten(input_shape=(28, 28)), 
+Dense(128, activation='relu'), 
+Dense(10, activation='softmax') 
+]) 
+# Compile the model 
+model.compile( 
+optimizer=Adam(learning_rate=0.001), 
+loss='sparse_categorical_crossentropy', 
+metrics=['accuracy'] 
+) 
+# Train the model 
+model.fit(X_train, y_train, batch_size=64, epochs=10, verbose=1) 
+# Evaluate the model 
+loss, accuracy = model.evaluate(X_test, y_test) 
+print(f"Test Loss: {loss}") 
+print(f"Test Accuracy: {accuracy}")
+Output: 
+Epoch 1/10 
+938/938 [==============================] - 5s 4ms/step - loss: 
+0.2984 - accuracy: 0.9153 
+Epoch 2/10 
+938/938 [==============================] - 7s 7ms/step - loss: 
+0.1353 - accuracy: 0.9612 
+Epoch 3/10 
+938/938 [==============================] - 4s 4ms/step - loss: 
+0.0944 - accuracy: 0.9723 
+Epoch 4/10 
+938/938 [==============================] - 4s 5ms/step - loss: 
+0.0708 - accuracy: 0.9783 
+Epoch 5/10 
+938/938 [==============================] - 4s 4ms/step - loss: 
+0.0558 - accuracy: 0.9833 
+Epoch 6/10 
+938/938 [==============================] - 4s 4ms/step - loss: 
+0.0447 - accuracy: 0.9864 
+Epoch 7/10 
+938/938 [==============================] - 4s 4ms/step - loss: 
+0.0363 - accuracy: 0.9892 
+Epoch 8/10 
+938/938 [==============================] - 4s 5ms/step - loss: 
+0.0293 - accuracy: 0.9913 
+Epoch 9/10 
+938/938 [==============================] - 4s 4ms/step - loss: 
+0.0255 - accuracy: 0.9927 
+Epoch 10/10 
+938/938 [==============================] - 4s 4ms/step - loss: 
+0.0202  - accuracy: 0.9944 
+313/313 [==============================] - 1s 2ms/step - loss: 
+0.0679  - accuracy: 0.9804 
+Test Loss: 0.06786014884710312 
+Test Accuracy: 0.980400025844574 
+ 
